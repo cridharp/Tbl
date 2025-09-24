@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Table for Kids</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .calc-container {
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 12px 24px rgba(40, 66, 102, 0.18), 0 1.5px 3px #7abaff;
+      padding: 32px;
+      min-width: 340px;
+      max-width: 400px;
+    }
+    .calc-header {
+      text-align: center;
+      font-size: 1.7rem;
+      color: #2d83ee;
+      text-shadow: 0 3px 8px #b6e0fe;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 16px;
+      background: linear-gradient(180deg,#d5e6ff 20%,#f2fcff 100%);
+      border: 2px solid #89caff;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 10px #edeaea;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    select:focus {
+      border-color: #2d83ee;
+    }
+    .table-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .table-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      padding: 16px 0;
+      margin: 0;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(180deg, #f8fbff 60%, #e1efff 100%);
+      box-shadow: 0 4px 16px #bfcde9;
+      color: #3474b8;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.16s;
+    }
+    .table-btn:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 2px 6px #bfcde9;
+      background: linear-gradient(180deg, #e7f3fe, #d5e6ff 90%);
+    }
+    .calc-footer {
+      text-align: center;
+      margin-top: 14px;
+      color: #5586bf;
+      font-size: .97rem;
+      opacity: 0.81;
+    }
+    .designer-box {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      color: #1567a8;
+      background: linear-gradient(90deg,#e2eeff 80%,#f7fcff 100%);
+      border-radius: 13px;
+      padding: 9px 0;
+      box-shadow: 0 1.5px 7px #deeafa;
+    }
+    .designer-name {
+      font-weight: 600;
+      color: #135e96;
+      font-style: italic;
+      margin-right: 5px;
+    }
+    .designer-contact {
+      font-weight: 400;
+      color: #1e4e6a;
+      margin-left: 7px;
+      font-size: .98em;
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-container">
+    <div class="calc-header">
+      Multiplication Table <br> (1–100)
+    </div>
+    <select id="numberSelect">
+      <!-- Options are populated by JS -->
+    </select>
+    <div class="table-buttons" id="tableDisplay"></div>
+    <div class="calc-footer">
+      Select a number &amp; practice multiplication <br>
+      Made for learning and fun!
+    </div>
+    <div class="designer-box">
+      Designed by <span class="designer-name">Sreedhar Polipongu</span>
+      | Contact: <span class="designer-contact">6281416129</span>
+    </div>
+  </div>
+  <script>
+    const select = document.getElementById('numberSelect');
+    // Populate dropdown 1 to 100
+    for(let i=1; i<=100; i++){
+      let opt = document.createElement('option');
+      opt.value = i;
+      opt.text = 'Table of ' + i;
+      select.appendChild(opt);
+    }
+    // Show table on change
+    function renderTable(n){
+      const tableDiv = document.getElementById('tableDisplay');
+      tableDiv.innerHTML = '';
+      for(let i=1; i<=10; i++){
+        let btn = document.createElement('button');
+        btn.className = 'table-btn';
+        btn.innerText = `${n} × ${i} = ${n*i}`;
+        tableDiv.appendChild(btn);
+      }
+    }
+    select.addEventListener('change', () => {
+      renderTable(select.value);
+    });
+    window.onload = () => {
+      select.value = 1;
+      renderTable(1);
+    }
+  </script>
+</body>
+</html>
